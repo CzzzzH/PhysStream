@@ -1,0 +1,27 @@
+# Stage 1: bidirectional Wan2.2-TI2V-5B conditioned on the velocity increment (train_stage1.py).
+wan_dir: models/Wan2.2-TI2V-5B
+data_dir: data/sage
+train_csv: metadata_control_train.csv
+use_cached_latents: true          # train on the latents of dataset_toolkits/cache_vae.py (much faster)
+output_dir: outputs/stage1
+resume_from: null                 # e.g. <output_dir>/step-10000.safetensors
+
+total_batch_size: 8               # = number of GPUs x gradient accumulation steps
+max_steps: 30000
+save_every: 1000
+num_workers: 0
+height: 480
+width: 832
+num_frames: 49
+
+# Only DiT parameters whose name contains one of these keys are trained, with that learning rate.
+lr:
+  patch_embedding.: 2.0e-6        # pretrained latent embedding
+  patch_embedding_cond.: 1.0e-4   # new velocity-increment embedding (zero-initialized)
+  time_projection: 5.0e-5
+  time_embedding: 1.0e-6
+  blocks: 5.0e-5
+  head: 2.0e-6
+freeze: [cross_attn.k., cross_attn.v., cross_attn.norm_k]   # kept frozen inside the trained blocks
+weight_decay: 0.01
+warmup_steps: 25                  # linear learning-rate warm-up (optimizer steps)

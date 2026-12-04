@@ -1,0 +1,21 @@
+COMPLEXITY LEVEL 4 - CONDITION (hardest, full SAGE scope)
+
+Kick policy:
+- Frame 0: kick 1 or 2 objects (50/50). Type mix: 50% A, 50% B.
+- Later kick frames: 3 to 5 of the 11 later slots become non-empty. At
+  most ONE of these active later slots may contain a 2-object kick;
+  the rest are 1-object kicks. Other later slots remain skip.
+- Type mix on later kicks: 50/50 A/B, freely mixed across objects and
+  time.
+- Respect per-object limits: each object <=3 kicks total, >=8-frame
+  gap between kicks on the same object.
+- Respect per-frame limit: max 2 objects kicked at the same frame.
+
+Staging intent:
+- Make MULTIPLE object-object collisions plausible across the clip: kick
+  objects inside the clusters. Some objects may receive a second kick at
+  a later frame (e.g. after an expected collision).
+- Type-B kicks launch objects upward (they may fly toward the camera,
+  flip or fall off the surface).
+
+Output the usual JSON spec.

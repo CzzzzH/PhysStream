@@ -1,0 +1,14 @@
+# Stage 2 inference with the online scene memory (inference_stage2.py).
+checkpoint: ???                   # model.pt of Stage 2, or our physstream_stage2.safetensors (given by scripts/inference_stage2.sh)
+vae_path: models/Wan2.2-TI2V-5B/Wan2.2_VAE.pth
+da3_model: models/DA3NESTED-GIANT-LARGE
+sam2_checkpoint: models/sam2.1_hiera_large.pt
+data_dir: data/sage   # needs prompt.pt
+csv: metadata_control_test.csv
+use_cached_latents: true          # input frame / velocity latents from dataset_toolkits/cache_vae.py
+output_dir: outputs/stage2_test
+offload: true                     # move the DiT to CPU while DA3 / SAM 2 run (needed on 48 GB GPUs)
+height: 480
+width: 832
+num_frames: 49
+seed: 2333                        # the same noise, drawn from this seed, is used for every sample

@@ -1,0 +1,44 @@
+# SAGE data generation (dataset_toolkits/sage/generate_scenes.py). Values are those of our dataset.
+
+# Paths
+sage_dir: data/SAGE-10k              # SAGE-10k download: kits/ and scenes/<scene_id>/
+processed_dir: data/sage_processed   # scenes.csv; per scene: GLBs, .blend, PyBullet scene, simulation_XXXXXX.json
+render_dir: data/sage_rendered       # per-frame renderings
+data_dir: data/sage                  # output videos (the training dataset)
+
+# Process: object filtering and cameras
+seed: 233
+num_groups: 10                  # cameras / kick samplings per floor object
+min_dim_threshold: 0.15         # drop objects on top with two dimensions below this (m)
+min_elevation: 15.0             # camera depression angle range (deg)
+max_elevation: 45.0
+cam_dist_min: 0.5               # camera distance, as a factor of the distance that fits the object group in view
+cam_dist_max: 0.8
+cam_fov: 60.0
+wall_margin: 1.0                # keep the camera this far from the walls (m)
+
+# Simulate (PyBullet)
+num_frames: 49
+dt: 0.02
+gravity: -9.81
+substeps: 4
+kick_a_velocity_xy: [0.3, 1.0]  # kick-A: horizontal velocity change (m/s), random sign per axis
+kick_b_velocity_xy: [0.5, 1.5]  # kick-B: horizontal + upward velocity change
+kick_b_velocity_z: [1.0, 1.5]
+kick_type_prob: [0.6, 0.4]      # [kick-A, kick-B] for objects resting on the support surface (other objects:
+                                # kick-B with a random vertical sign)
+kick_count_prob: [0.5, 0.5]     # P(1 kick), P(2 kicks) at frame 0
+kick_count_prob_later: [0.15, 0.1]  # same at the later kick frames (4, 8, ..., 44); the rest is P(no kick)
+max_kick_per_frame: 2
+max_kick_per_object: 3
+min_kick_interval_per_object: 8
+max_occlusion_ratio: 0.2        # only objects that are in view and <= 20% occluded can be kicked
+occlusion_n_rays: 1000
+
+# Render (Blender Cycles)
+width: 832
+height: 480
+spp: 4                          # our training videos; the FVD reference videos were rendered with spp=8
+energy: 800.0
+fps: 16
+threads: null

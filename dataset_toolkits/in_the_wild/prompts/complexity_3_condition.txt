@@ -1,0 +1,16 @@
+COMPLEXITY LEVEL 3 - CONDITION (challenging)
+
+Kick policy:
+- Frame 0: kick 1 or 2 objects (50/50). Type mix: 60% A, 40% B.
+- Later kick frames: 2 to 3 of the 11 later slots become non-empty
+  (rest are skip). Each active later slot kicks 1 object
+  (2-object later kicks are still rare; include at most one).
+- Type mix on later kicks: same 60/40 A/B.
+- Respect per-object limits (<=3 kicks, >=8 frame gap).
+
+Staging intent:
+- Make at least ONE object-object collision plausible within the 49
+  frames: kick objects that are close to other objects (the directions
+  are random, so a collision cannot be aimed).
+
+Output the usual JSON spec.

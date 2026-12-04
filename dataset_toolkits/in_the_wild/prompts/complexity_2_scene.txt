@@ -1,0 +1,11 @@
+COMPLEXITY LEVEL 2 (moderate)
+
+Object count: TWO or THREE objects of mixed geometry and moderately
+  different sizes. At least two should have clearly different silhouettes.
+Texture: uniform or two-tone. A simple label or band is okay; no dense
+  patterns.
+Staging: mostly separated, but one pair may be close.
+Background: surface with a simple backdrop matching the theme. At most
+  one discreet wall feature (window frame, blank board). No clutter.
+Framing: the objects span ~35-45% of the image width. The whole surface
+  with its edges is visible around them.

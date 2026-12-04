@@ -1,0 +1,10 @@
+COMPLEXITY LEVEL 3 (challenging)
+
+Object count: THREE to FIVE objects. Diverse geometry and sizes.
+Texture: moderate — subtle wood grain, two-tone patterns, matte painted
+  surfaces. No dense photographic textures or text-heavy labels.
+Staging: some objects close together; one may lean against another.
+Background: surface with one piece of furniture or context element
+  matching the theme. Must stay uncluttered.
+Framing: the objects span ~40-55% of the image width. The whole surface
+  with its edges is visible around them.

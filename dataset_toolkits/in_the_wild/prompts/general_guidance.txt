@@ -1,0 +1,53 @@
+GENERAL GUIDANCE (applies to every complexity level)
+
+All test cases emulate the SAGE synthetic distribution produced by
+  dataset_toolkits/sage/generate_scenes.py
+so the kicks must respect the same physical and temporal scope.
+
+=== WORLD & CAMERA ===
+- Setting: a single static scene. A camera looks at a horizontal surface
+  (table/desk/shelf/counter) where one or more rigid-body objects rest at
+  frame 0. The camera is fixed for the whole clip; only objects move.
+- Frame size: 832x480 px, 16 fps, 49 frames (~3.0 s).
+- The training data has a 60-degree horizontal field of view and looks
+  down at the surface at 15-45 degrees. The input image was generated to
+  match; its actual camera is estimated from the image downstream.
+
+=== OBJECTS ===
+- The objects are already segmented: only the listed ids can be kicked.
+- Max 10 dynamic objects per scene.
+
+=== KICK TYPES ===
+A kick is an impulsive velocity CHANGE of one object (not a position
+jump). You only choose the type; the direction and magnitude are sampled
+downstream (the direction is random, the magnitude is always large):
+
+  Type A  -  horizontal: the object is pushed along the surface; it
+            slides, tips or topples. Prior for an object resting on the
+            surface: 60%.
+  Type B  -  horizontal + upward: the object is launched off the
+            surface; it flies, may flip, hit other objects or fall off
+            the surface. Prior: 40%.
+
+Because the directions are random, a collision cannot be aimed: kicking
+objects that are close to other objects makes collisions likely.
+
+=== KICK SCHEDULE RULES ===
+- Kick frames: KICK_FRAMES = [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44].
+- Frame 0 always has >=1 kick. At frame 0 the number of kicked objects
+  is sampled from [1-kick: 50%, 2-kicks: 50%].
+- At each later kick frame (t = 4,8,...,44) the SAGE data has [1-kick:
+  15%, 2-kicks: 10%, skip: 75%]; the complexity level below sets the
+  policy for this case.
+- Max 2 objects kicked per single kick frame (max_kick_per_frame).
+- Max 3 kicks over the full clip per object (max_kick_per_object).
+- Min 8-frame gap between two kicks on the same object
+  (min_kick_interval_per_object).
+
+=== DOWNSTREAM (for reference) ===
+Each velocity change is sampled on the support surface (type A: |vx|,
+|vy| in [0.5, 1.0]; type B: |vx|, |vy|, vz in [1.0, 1.5]; random signs,
+vz upward), rotated into the camera frame estimated from the image and
+scaled so that its largest component is 0.9 x 2.6 m/s. make_conditions.py
+then paints it on the object's frame-0 mask in the velocity condition
+video.

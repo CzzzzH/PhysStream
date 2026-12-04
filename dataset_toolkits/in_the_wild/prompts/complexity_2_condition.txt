@@ -1,0 +1,14 @@
+COMPLEXITY LEVEL 2 - CONDITION (moderate)
+
+Kick policy:
+- Frame 0: always kick 1 or 2 objects (50/50). Type is 80% A, 20% B.
+- Later kick frames (t = 4, 8, ..., 44): at most ONE later kick node
+  becomes non-empty across the whole clip; that single later node has
+  a 1-object kick. All other later nodes skip.
+- Respect per-object limits (<=3 kicks, >=8 frame gap).
+
+Staging intent:
+- One simple collision is welcome but not required: if the scene has two
+  close objects, kicking one of them may push it into the other.
+
+Output the usual JSON spec.

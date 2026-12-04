@@ -1,0 +1,28 @@
+# Stage 2: frame-wise causal model trained with teacher forcing from the Stage-1 model (train_stage2.py).
+init_checkpoint: outputs/stage2_init.pt  # convert_stage1.py
+vae_path: models/Wan2.2-TI2V-5B/Wan2.2_VAE.pth   # only used when use_cached_latents is false
+data_dir: data/sage   # needs prompt.pt
+train_csv: metadata_control_train.csv
+use_cached_latents: true
+output_dir: outputs/stage2
+resume_from: null                 # e.g. <output_dir>/checkpoint_model_010000
+
+total_batch_size: 8               # = number of GPUs x gradient accumulation steps
+max_steps: 30000
+save_every: 500
+seed: 233
+height: 480
+width: 832
+timestep_shift: 5.0
+
+# Only parameters whose name contains one of these keys are trained, with that learning rate.
+lr:
+  patch_embedding_cond2: 1.0e-4   # positional-map embedding (zero-initialized)
+  patch_embedding_cond3: 1.0e-4   # tracking-map embedding (zero-initialized)
+  blocks: 1.0e-5
+  time_projection: 1.0e-5
+  time_embedding: 1.0e-5
+  text_embedding: 1.0e-5
+beta1: 0.9
+beta2: 0.999
+weight_decay: 0.01

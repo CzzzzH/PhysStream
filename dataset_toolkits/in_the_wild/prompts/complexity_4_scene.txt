@@ -1,0 +1,14 @@
+COMPLEXITY LEVEL 4 (hardest)
+
+Object count: FOUR to EIGHT objects, staged as a rich still-life.
+Geometry: full diversity — cylindrical, boxy, round, objects with
+  handles/lids. Each must have a clear silhouette; none fully occluded.
+Texture: matte ceramic, matte painted wood, plastic, brushed metal.
+  Simple patterns (stripes, coarse wood grain) are fine.
+Staging: objects may touch or cluster (2-3 together), but each remains
+  individually distinguishable.
+Background: surface with plausible indoor/outdoor context matching the
+  theme. Window, lamp, poster, or furniture edge may appear if it doesn't
+  compete with foreground.
+Framing: the objects span ~45-60% of the image width. The surface edges
+  stay visible around the group.

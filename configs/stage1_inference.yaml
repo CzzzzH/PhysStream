@@ -1,0 +1,13 @@
+# Stage 1 inference (inference_stage1.py).
+wan_dir: models/Wan2.2-TI2V-5B
+checkpoint: ???                   # step-XXXXX.safetensors of Stage 1 (given by scripts/inference_stage1.sh)
+data_dir: data/sage
+csv: metadata_control_test.csv
+use_cached_latents: true          # use the cached latents of the input frame / velocity video if present
+output_dir: outputs/stage1_test
+height: 480
+width: 832
+num_frames: 49
+cfg_scale: 5.0
+num_inference_steps: 50
+seed: 233

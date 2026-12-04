@@ -1,0 +1,11 @@
+COMPLEXITY LEVEL 1 - CONDITION (easy)
+
+Kick policy:
+- Kicks at frame 0 only. Still no later kicks.
+- Type A only (horizontal, no upward motion).
+- Kick 1 OR 2 objects at frame 0. If the scene has two objects, with 50%
+  probability kick both, otherwise kick just one.
+
+Later kick frames (t = 4, 8, ..., 44): always skip.
+
+Output the usual JSON spec with 1 or 2 kicks, all at frame 0.

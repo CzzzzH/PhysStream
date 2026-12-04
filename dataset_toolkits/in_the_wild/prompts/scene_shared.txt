@@ -1,0 +1,62 @@
+SHARED SCENE RULES (prepended to every complexity level)
+
+=== Camera ===
+- A wide shot from standing height, looking down at the surface at about
+  30 degrees (between 15 and 45). NOT a close-up, macro or product shot.
+- Wide-angle lens (about 24 mm, 60-degree horizontal field of view), deep
+  focus: everything sharp, no background blur.
+- The whole support surface is visible (its front edge and at least one
+  side edge), with some floor or room around it.
+- The objects stand in the middle of the surface, each clearly visible (not
+  tiny), and together span only part of the image width (see the complexity
+  level), with empty surface around them.
+
+=== Lighting ===
+- Soft, diffuse, natural daylight or a single warm lamp
+- Moderate shadows on the surface are acceptable
+- No strong coloured rim lights or dramatic studio lighting
+
+=== Style ===
+- Photorealistic, crisp
+- No illustration, cartoon, painting, or stylized rendering
+- No text, watermarks, or UI elements in the image
+
+=== Surface ===
+- Objects rest on a single flat horizontal surface (table, desk, shelf,
+  counter). The surface material and style must match the theme.
+
+=== Rigid-body constraint ===
+- Every visible object must be a rigid body.
+- All objects rest stably upright on the surface.
+
+=== EXCLUDED object types (NEVER use these) ===
+- Very small objects: dice, keys, coins, buttons, paperclips, marbles,
+  thumbtacks, beads, rings, earrings, pins, screws, nails
+- Thin / elongated objects: pencils, pens, chopsticks, needles, knitting
+  needles, straws, skewers, toothpicks, rulers, paintbrushes
+- Transparent / translucent objects: glass cups, glass bottles, glass
+  vases, crystal items, wine glasses, clear plastic containers
+- Complex articulated objects: scissors, pliers, headphones, eyeglasses,
+  folding knives, tongs, nutcrackers
+- Electronics with screens: phones, laptops, tablets, monitors
+- Soft / deformable: cloth, plush toys, sponges, rubber gloves, plants,
+  food with visible liquid, candles with dripping wax
+- Animals, humans, or articulated figures
+
+=== ALLOWED object types (use these) ===
+Everyday opaque rigid-body objects with clear silhouettes, such as:
+ceramic/porcelain mugs, bowls, plates, vases, pots, jars, teapots,
+figurines; wooden boxes, blocks, cutting boards, toy cars, picture
+frames; metal tins, buckets, trays, watering cans, kettles, lamps;
+enamel mugs/pots; books (hardcover, upright or flat); baskets; alarm
+clocks; desk lamps. Pick objects that thematically fit the given theme.
+
+=== Segmentation-friendly naming ===
+- Every object in your prompt MUST be named with a short, concrete noun
+  phrase: [colour] + [material] + [object type].
+  Examples: "red ceramic mug", "white porcelain teapot", "yellow wooden
+  block", "black metal tin box".
+- Do NOT use vague names like "decorative item", "small object", or
+  "trinket". Each name must be specific enough that a text-prompted
+  segmentation model can locate it in the image.
+

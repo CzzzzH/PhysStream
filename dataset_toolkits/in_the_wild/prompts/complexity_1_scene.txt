@@ -1,0 +1,9 @@
+COMPLEXITY LEVEL 1 (easy)
+
+Object count: ONE or TWO objects, well-separated (no touching).
+Texture: uniform or near-uniform matte. At most one very subtle accent
+  (a stripe, a rim). No busy patterns or logos.
+Background: simple indoor or outdoor setting matching the theme. Minimal
+  decoration, mostly empty.
+Framing: the objects span ~25-35% of the image width, with lots of empty
+  surface around them. Surface edges and background clearly visible.

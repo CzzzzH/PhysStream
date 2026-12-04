@@ -1,0 +1,15 @@
+# Stage 2: DeepSpeed ZeRO-2 with bf16 weights (gradient clipping 1.0). Set the number of GPUs with
+# `accelerate launch --num_processes N`.
+compute_environment: LOCAL_MACHINE
+deepspeed_config:
+  offload_optimizer_device: none
+  offload_param_device: none
+  zero3_init_flag: false
+  zero_stage: 2
+distributed_type: DEEPSPEED
+mixed_precision: bf16
+num_machines: 1
+machine_rank: 0
+rdzv_backend: static
+same_network: true
+use_cpu: false
